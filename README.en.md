@@ -4,7 +4,7 @@
 
 **Share a video from Instagram, Threads, or X to save it, then set it as a live home screen wallpaper or a still lock screen wallpaper.**
 
-[🇰🇷 한국어](README.md) · [📱 Google Play](#) · [⬇️ GitHub APK](../../releases) · [📄 Privacy Policy](docs/privacy.html)
+[🇰🇷 한국어](README.md) · [📱 Google Play](https://play.google.com/store/apps/details?id=com.sovit.vidwall) (internal testing) · [⬇️ GitHub APK](../../releases) · [📄 Privacy Policy](docs/privacy.html)
 
 ![license](https://img.shields.io/badge/license-Proprietary-22d3ee) ![platform](https://img.shields.io/badge/platform-Android%2010%2B-0ea5e9) ![kotlin](https://img.shields.io/badge/Kotlin-Compose-f59e0b) ![locales](https://img.shields.io/badge/UI%20languages-77-22d3ee)
 

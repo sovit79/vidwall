@@ -4,7 +4,7 @@
 
 **인스타그램·쓰레드·X의 동영상을 공유(press Share)해서 저장하고, 홈 화면 라이브 배경 / 잠금 화면 정지 배경으로 설정하는 안드로이드 앱.**
 
-[🇺🇸 English](README.en.md) · [📱 Google Play](#) (심사 중) · [⬇️ GitHub APK](../../releases) · [📄 개인정보처리방침](docs/privacy.html)
+[🇺🇸 English](README.en.md) · [📱 Google Play](https://play.google.com/store/apps/details?id=com.sovit.vidwall) (내부 테스트) · [⬇️ GitHub APK](../../releases) · [📄 개인정보처리방침](docs/privacy.html)
 
 ![license](https://img.shields.io/badge/license-Proprietary-22d3ee) ![platform](https://img.shields.io/badge/platform-Android%2010%2B-0ea5e9) ![kotlin](https://img.shields.io/badge/Kotlin-Compose-f59e0b) ![locales](https://img.shields.io/badge/UI%20languages-77-22d3ee)
 
