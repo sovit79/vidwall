@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">VidWall</string>
+    <string name="share_label">VidWall — Save as video wallpaper</string>
+    <string name="wallpaper_label">VidWall video wallpaper</string>
+    <string name="wallpaper_desc">Plays your saved video as a live home screen wallpaper</string>
+    <string name="subtitle">Share a video from Instagram, Threads, or X → VidWall → home or lock screen wallpaper</string>
+
+    <string name="credits_left">Remaining changes</string>
+    <string name="credits_count">%1$d left</string>
+    <string name="buy_button">%1$s · +1,000 changes</string>
+    <string name="default_price">₩1,000</string>
+    <string name="test_charge_btn">Test top-up +1000 (debug)</string>
+    <string name="status_granted">%1$d change credits added.</string>
+    <string name="status_no_credits">No changes left. Get 1,000 changes for ₩1,000.</string>
+    <string name="status_opening_preview">Opening live wallpaper preview…</string>
+    <string name="status_cannot_open_wallpaper">Cannot open the wallpaper screen: %1$s</string>
+    <string name="status_setting">Setting %1$s…</string>
+    <string name="status_frame_failed">Could not read a frame from the video.</string>
+    <string name="status_set_done">%1$s set.</string>
+    <string name="status_set_failed">Setting failed: %1$s</string>
+    <string name="label_lock_wallpaper">lock screen wallpaper</string>
+    <string name="label_home_wallpaper">home screen wallpaper</string>
+    <string name="status_exporting">Exporting to Gallery…</string>
+    <string name="status_export_failed">Export failed</string>
+    <string name="status_exported">Saved to Movies/VidWall</string>
+    <string name="status_cannot_pay">Cannot start the purchase.</string>
+    <string name="status_no_product">Could not load the Play Store product. (Available after the product is registered and published.)</string>
+    <string name="err_purchase_failed">Purchase failed (code %1$d)</string>
+    <string name="err_play_connect_failed">Play Store connection failed (code %1$d)</string>
+    <string name="err_play_disconnected">Play Store connection was lost. Please reopen the app.</string>
+    <string name="err_consume_failed">Could not process the purchase (code %1$d)</string>
+
+    <string name="empty_videos">No saved videos yet.\nPick VidWall from the share sheet or paste a link below.</string>
+    <string name="videos_header">Videos (%1$d)</string>
+    <string name="delete">Delete</string>
+    <string name="deleted">Deleted</string>
+    <string name="btn_live">① Live video wallpaper (home)</string>
+    <string name="btn_lock">② Set current frame on lock screen</string>
+    <string name="btn_home_still">③ Set current frame on home screen (still)</string>
+    <string name="export_gallery">Export to Gallery (Movies/VidWall)</string>
+    <string name="note">① opens the Android live wallpaper preview; tap “Set wallpaper” to apply.\n② saves the video’s frame as the lock screen wallpaper.\nThe bundled video is free to apply. Other videos use one change credit per apply; the first 3 are free.</string>
+
+    <string name="link_title">Save from a link</string>
+    <string name="link_hint">Paste an Instagram, Threads, or X link</string>
+    <string name="link_paste">Paste</string>
+    <string name="link_clear">Clear</string>
+    <string name="link_download">Download video</string>
+    <string name="status_link_downloading">Downloading video from the link…</string>
+    <string name="status_link_saved">Saved the video from the link.</string>
+    <string name="status_link_empty">Enter a link first.</string>
+
+    <string name="ld_no_link">No link found in the shared text.</string>
+    <string name="ld_unsupported">Unsupported link. Only Instagram, X, and Threads links are supported.</string>
+    <string name="ld_fetch_failed">Could not read the link: %1$s</string>
+    <string name="ld_no_video">No video found at the link. (Private post or post without video.)</string>
+    <string name="ld_empty_file">The video file is empty.</string>
+    <string name="ld_download_failed">Video download failed: %1$s</string>
+
+    <string name="sh_saving">Saving video…</string>
+    <string name="sh_done">Saved</string>
+    <string name="sh_failed_title">Could not save the video.</string>
+    <string name="sh_close">Close</string>
+    <string name="sh_empty_share">The shared content is empty.</string>
+    <string name="sh_no_access">Cannot access the shared file.</string>
+    <string name="sh_downloading_link">Downloading video from the link…</string>
+    <string name="pay_title">1,000 won · +1,000 changes</string>
+    <string name="pay_provider_note">Pay with PayApp: card, mobile phone, or bank transfer. The payment page opens in your browser, and the changes are added automatically when the payment completes.</string>
+    <string name="pay_phone_hint">Phone number (01012345678)</string>
+    <string name="pay_phone_invalid">Enter a phone number like 01012345678.</string>
+    <string name="pay_button">Pay ₩1,000</string>
+    <string name="pay_opening">Preparing the payment…</string>
+    <string name="pay_open_failed">Could not start the payment. Check your connection.</string>
+    <string name="pay_waiting">Complete the payment in the browser, then come back.</string>
+    <string name="pay_checking">Waiting for payment confirmation…</string>
+    <string name="pay_paid">Payment complete. 1,000 changes added.</string>
+    <string name="pay_already_claimed">This payment was already applied.</string>
+    <string name="pay_refunded">This payment was refunded.</string>
+    <string name="pay_reopen">Open the payment page again</string>
+    <string name="pay_close">Close</string>
+</resources>

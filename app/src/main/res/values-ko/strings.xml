@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">VidWall</string>
+    <string name="share_label">VidWall — 동영상 배경으로 저장</string>
+    <string name="wallpaper_label">VidWall 동영상 배경</string>
+    <string name="wallpaper_desc">저장한 동영상을 홈 화면 라이브 배경으로 재생합니다</string>
+    <string name="subtitle">인스타그램·쓰레드·X에서 동영상 공유 → VidWall → 홈/잠금 화면 배경</string>
+
+    <string name="credits_left">남은 변경 횟수</string>
+    <string name="credits_count">%1$d회</string>
+    <string name="buy_button">%1$s · 1,000회 충전</string>
+    <string name="default_price">1,000원</string>
+    <string name="test_charge_btn">테스트 충전 +1000 (debug)</string>
+    <string name="status_granted">변경권 %1$d회가 충전되었습니다.</string>
+    <string name="status_no_credits">변경 횟수가 부족합니다. 1,000원으로 1,000회 충전하세요.</string>
+    <string name="status_opening_preview">라이브 월페이퍼 미리보기를 여는 중…</string>
+    <string name="status_cannot_open_wallpaper">월페이퍼 화면을 열 수 없습니다: %1$s</string>
+    <string name="status_setting">%1$s 설정 중…</string>
+    <string name="status_frame_failed">동영상에서 장면을 읽지 못했습니다.</string>
+    <string name="status_set_done">%1$s 설정 완료</string>
+    <string name="status_set_failed">설정 실패: %1$s</string>
+    <string name="label_lock_wallpaper">잠금 화면 배경</string>
+    <string name="label_home_wallpaper">홈 화면 배경</string>
+    <string name="status_exporting">갤러리로 내보내는 중…</string>
+    <string name="status_export_failed">내보내기 실패</string>
+    <string name="status_exported">Movies/VidWall 에 저장했습니다</string>
+    <string name="status_cannot_pay">결제를 시작할 수 없습니다.</string>
+    <string name="status_no_product">Play 스토어 상품을 불러오지 못했습니다. (상품 등록·출시 후 사용 가능)</string>
+    <string name="err_purchase_failed">결제 실패 (코드 %1$d)</string>
+    <string name="err_play_connect_failed">Play 스토어 연결 실패 (코드 %1$d)</string>
+    <string name="err_play_disconnected">Play 스토어 연결이 끊겼습니다. 앱을 다시 열어 주세요.</string>
+    <string name="err_consume_failed">구매 처리 실패 (코드 %1$d)</string>
+
+    <string name="empty_videos">저장된 동영상이 없습니다.\n공유 시트에서 VidWall을 선택하거나 아래에 링크를 붙여넣으세요.</string>
+    <string name="videos_header">사용할 동영상 (%1$d)</string>
+    <string name="delete">삭제</string>
+    <string name="deleted">삭제했습니다</string>
+    <string name="btn_live">① 홈 화면 동영상 배경 (라이브)</string>
+    <string name="btn_lock">② 잠금 화면에 현재 장면 적용</string>
+    <string name="btn_home_still">③ 홈 화면에 현재 장면 적용 (정지)</string>
+    <string name="export_gallery">갤러리(Movies/VidWall)로 내보내기</string>
+    <string name="note">①은 안드로이드 라이브 월페이퍼 미리보기가 열립니다. “월페이퍼 설정”을 누르면 적용됩니다.\n②는 동영상 첫 장면을 잠금 화면 배경으로 저장합니다.\n기본 제공 영상은 무료로 적용됩니다. 직접 추가한 영상은 1회 적용에 변경 횟수 1회가 차감됩니다. (처음 3회 무료)</string>
+
+    <string name="link_title">링크로 저장</string>
+    <string name="link_hint">인스타그램·쓰레드·X 링크 붙여넣기</string>
+    <string name="link_paste">붙여넣기</string>
+    <string name="link_clear">지우기</string>
+    <string name="link_download">동영상 받기</string>
+    <string name="status_link_downloading">링크에서 동영상을 받는 중…</string>
+    <string name="status_link_saved">링크에서 동영상을 저장했습니다.</string>
+    <string name="status_link_empty">링크를 먼저 입력하세요.</string>
+
+    <string name="ld_no_link">공유된 글에서 링크를 찾지 못했습니다.</string>
+    <string name="ld_unsupported">지원하지 않는 링크입니다. (인스타그램·X·스레드 링크만 지원)</string>
+    <string name="ld_fetch_failed">링크 정보를 가져오지 못했습니다: %1$s</string>
+    <string name="ld_no_video">링크에서 동영상을 찾지 못했습니다. (비공개 게시물이거나 동영상이 없는 게시물)</string>
+    <string name="ld_empty_file">동영상 파일이 비어 있습니다.</string>
+    <string name="ld_download_failed">동영상 다운로드 실패: %1$s</string>
+
+    <string name="sh_saving">동영상을 저장하는 중…</string>
+    <string name="sh_done">저장 완료</string>
+    <string name="sh_failed_title">동영상을 저장하지 못했습니다.</string>
+    <string name="sh_close">닫기</string>
+    <string name="sh_empty_share">공유된 내용이 비어 있습니다.</string>
+    <string name="sh_no_access">공유된 파일에 접근할 수 없습니다.</string>
+    <string name="sh_downloading_link">링크에서 동영상을 받는 중…</string>
+    <string name="pay_title">1,000원 · 1,000회 충전</string>
+    <string name="pay_provider_note">PayApp 결제(신용/체크카드·휴대폰·계좌이체)로 이동합니다. 브라우저에서 결제를 마치면 자동으로 충전됩니다.</string>
+    <string name="pay_phone_hint">휴대폰 번호 (01012345678)</string>
+    <string name="pay_phone_invalid">휴대폰 번호를 01012345678 형식으로 입력하세요.</string>
+    <string name="pay_button">1,000원 결제하기</string>
+    <string name="pay_opening">결제를 준비하는 중…</string>
+    <string name="pay_open_failed">결제를 시작하지 못했습니다. 연결을 확인하세요.</string>
+    <string name="pay_waiting">브라우저에서 결제를 마친 뒤 돌아와 주세요.</string>
+    <string name="pay_checking">결제 확인 중…</string>
+    <string name="pay_paid">결제 완료! 1,000회가 충전되었습니다.</string>
+    <string name="pay_already_claimed">이미 충전된 결제입니다.</string>
+    <string name="pay_refunded">환불된 결제입니다.</string>
+    <string name="pay_reopen">결제 페이지 다시 열기</string>
+    <string name="pay_close">닫기</string>
+</resources>
