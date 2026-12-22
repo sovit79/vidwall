@@ -3,39 +3,265 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VidWall — 동영상 라이브 배경</title>
-<meta property="og:title" content="VidWall — 동영상 라이브 배경">
-<meta property="og:description" content="인스타그램·쓰레드·X 동영상을 공유해서 홈/잠금 화면 배경으로.">
+<title>VidWall — 인스타 릴스, 공유 한 번으로 홈 화면 라이브 배경</title>
+<meta name="description" content="인스타 릴스·쓰레드·X 공개 영상을 홈 화면 라이브 배경으로. 첫 3회 무료, 추가 ₩1,000에 1,000회. 광고 없음·구독 없음.">
+<meta name="robots" content="noindex,nofollow">
 <style>
-  :root{--bg:#0A1628;--panel:#101E33;--stroke:#2A3A55;--text:#E8EEF7;--sub:#8FA3BF;--cyan:#2EC4D6;--orange:#FF8C1A}
+  :root{
+    --bg:#08090f; --panel:#101321; --panel2:#151a2c; --line:#252b43;
+    --txt:#eef0f7; --muted:#9aa3bb; --accent:#a78bfa; --accent2:#7c3aed;
+    --good:#34d399; --warn:#fbbf24; --radius:16px;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;line-height:1.7}
-  main{max-width:860px;margin:0 auto;padding:64px 24px 90px}
-  h1{font-size:44px;margin:0 0 8px;letter-spacing:-1px}
-  .tag{color:var(--cyan);font-weight:700;font-size:20px;margin-bottom:28px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:28px 0}
-  .card{background:var(--panel);border:1px solid var(--stroke);border-radius:18px;padding:22px}
-  .card h3{margin:0 0 8px;font-size:17px}
-  .card p{margin:0;color:var(--sub);font-size:14px}
-  .cta{display:inline-block;margin-top:8px;background:var(--cyan);color:#04222B;font-weight:800;padding:14px 22px;border-radius:14px;text-decoration:none}
-  .orange{color:var(--orange)}
-  footer{margin-top:48px;color:var(--sub);font-size:13px;border-top:1px solid var(--stroke);padding-top:20px}
-  a{color:var(--cyan)}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1100px 620px at 85% -10%,#2a1655 0%,transparent 62%),radial-gradient(800px 500px at 0% 20%,#0f2340 0%,transparent 60%),var(--bg);
+    color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 72px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#d8ccff;border:1px solid #4c3a8a;background:#1b1440;padding:5px 11px;border-radius:999px}
+  header.hero{padding:14px 0 28px;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(28px,5.6vw,46px);line-height:1.22;margin:16px 0 12px;letter-spacing:-.025em}
+  h1 .hl{background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:clamp(15px,2.4vw,17.5px);max-width:62ch;margin:0 0 20px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+  .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:13px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;line-height:1.2;min-height:48px;border:0;cursor:pointer;transition:transform .12s ease,opacity .12s ease,background .12s ease;font-family:inherit}
+  .btn:active{transform:scale(.985)}
+  .btn.primary{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff}
+  .btn.primary:hover{filter:brightness(1.12)}
+  .btn.ghost{background:var(--panel);color:var(--txt);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:#3d4662}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .fine{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+  .sec{margin-top:36px}
+  .sec h2{font-size:clamp(20px,3vw,26px);margin:0 0 6px;letter-spacing:-.015em}
+  .sec p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+  .grid3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .card .ico{font-size:22px;line-height:1}
+  .card h3{margin:10px 0 4px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:13.5px}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--panel2);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ours{background:linear-gradient(90deg,#1e1442 0%,#101321 75%)}
+  .ours td:first-child{font-weight:700;color:#c4b5fd}
+  .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted);margin-left:6px;white-space:nowrap}
+  .tag.best{border-color:#4c3a8a;color:#c4b5fd;background:#1b1440}
+  .note{margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .warn-box{margin-top:14px;border:1px solid #5b4a1a;background:#221c0c;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#e9d8a6}
+  .pay-card{background:linear-gradient(160deg,#14112b 0%,#101321 65%);border:1px solid #3a2d6b;border-radius:18px;padding:18px}
+  .price-big{font-size:clamp(30px,6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .price-big small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .per{color:var(--muted);font-size:13.5px}
+  ul.ticks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;font-size:14px}
+  ul.ticks li::before{content:"✓";color:var(--good);font-weight:800;margin-right:8px}
+  .field{margin-top:14px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .field input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0b0e1a;color:var(--txt);font-size:16px;letter-spacing:.02em;outline:none}
+  .field input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.22)}
+  .msg{margin-top:12px;font-size:13.5px;color:var(--muted);min-height:20px}
+  .msg.err{color:#fca5a5}
+  .msg.ok{color:var(--good)}
+  .key-box{margin-top:12px;display:none;border:1px dashed #4c3a8a;background:#150f33;border-radius:12px;padding:12px 14px}
+  .key-box.show{display:block}
+  .key-box .k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;word-break:break-all;color:#ede9fe;background:#0b0e1a;border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-top:6px;display:block}
+  .split{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  .small{font-size:12px;color:var(--muted)}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:14px}
+  .steps li::before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:#2c1f61;color:#c4b5fd;display:grid;place-items:center;font-weight:700;font-size:13px}
+  .steps b{color:var(--txt)}
+  @media (max-width:560px){
+    .wrap{padding:20px 14px 54px}
+    th,td{padding:9px 9px}
+    table{font-size:12.5px}
+    .btn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main>
-  <h1>VidWall <span class="orange">●</span></h1>
-  <div class="tag">동영상 하나로 홈·잠금 화면 라이브 배경</div>
-  <p>인스타그램·쓰레드·X에서 동영상을 공유하거나 링크를 붙여넣으면 저장되고, 홈 화면 라이브 배경 또는 잠금 화면 정지 배경으로 바로 설정됩니다.</p>
-  <div class="grid">
-    <div class="card"><h3>① 공유 → 저장</h3><p>공유 시트에서 VidWall 선택. 앱 안에서 링크 붙여넣기도 지원.</p></div>
-    <div class="card"><h3>② 홈 라이브 배경</h3><p>미리보기에서 "월페이퍼 설정"을 누르면 즉시 재생.</p></div>
-    <div class="card"><h3>③ 잠금 정지 배경</h3><p>첫 장면을 화면 비율에 맞춰 가운데 기준 꽉 채움으로 저장.</p></div>
-    <div class="card"><h3>기본 영상 무료</h3><p>용 영상이 앱에 들어 있어 바로 체험. 추가 영상은 1,000원에 1,000회.</p></div>
-  </div>
-  <a class="cta" href="privacy.html">개인정보처리방침</a>
-  <footer>© 2026 sovit79 · <a href="https://github.com/sovit79/vidwall">GitHub</a></footer>
-</main>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">Android 앱 · 광고 없음 · 구독 없음 · 77개 언어</span>
+    <h1>인스타 릴스,<br>공유 한 번으로 <span class="hl">홈 화면 라이브 배경</span>.</h1>
+    <p class="lead">릴스·쓰레드·X에서 본 공개 영상을 공유하면 VidWall로 저장되고, 홈 화면과 잠금 화면에 라이브 배경으로 바로 적용됩니다. 처음 3회는 무료. 그다음은 ₩1,000에 1,000회, 구독은 없습니다.</p>
+    <div class="cta-row">
+      <a class="btn primary" id="downloadTop" href="https://github.com/sovit79/vidwall/releases/tag/v1.4.0?utm_source=landing&amp;utm_medium=organic&amp;utm_campaign=vidwall&amp;utm_content=offer_v1" target="_blank" rel="noopener">GitHub에서 APK 다운로드 (v1.4.0)</a>
+      <a class="btn ghost" href="#pay">₩1,000으로 1,000회 충전</a>
+    </div>
+    <p class="fine">현재 Google Play 정식 출시 전이라 GitHub Release APK로 먼저 배포합니다. 직접 추가한 영상은 첫 3회 무료, 이후 적용 1회당 1회 차감.</p>
+  </header>
+
+  <section class="sec" aria-labelledby="how">
+    <h2 id="how">어떻게 동작하나</h2>
+    <p class="sub">앱을 열 필요 없이, 공유 시트에서 끝냅니다.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico">📤</div>
+        <h3>공유 → 저장</h3>
+        <p>인스타 릴스·쓰레드·X의 공개 영상을 공유 시트에서 VidWall로 보내면 앱에 저장됩니다.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📱</div>
+        <h3>홈 라이브 배경</h3>
+        <p>저장한 영상을 홈 화면 라이브 배경으로 바로 적용. 기본 번들 “용” 영상은 무료입니다.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔒</div>
+        <h3>잠금 정지 배경</h3>
+        <p>화면을 잠그면 배경이 정지되어 배터리와 시선 부담을 줄입니다. 필요할 때만 움직입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pay" aria-labelledby="plans">
+    <h2 id="plans">우리 플랜 — 하나뿐입니다</h2>
+    <p class="sub">복잡한 등급 없이, 쓴 만큼만. 새 가격이나 숨은 구독은 없습니다.</p>
+    <div class="pay-card">
+      <span class="tag best">GitHub APK · PayApp</span>
+      <div class="price-big">₩1,000 <small>/ 1,000회</small></div>
+      <div class="per">적용 1회당 1회 차감 · 회당 단가 ₩1 · 구독 없음</div>
+      <ul class="ticks">
+        <li><b>첫 3회 무료</b> — 직접 추가한 영상 기준</li>
+        <li><b>광고 없음</b> — 앱 안에 광고가 없습니다</li>
+        <li><b>구독 없음</b> — 한 번 충전하고 소진하면 끝</li>
+        <li><b>77개 언어</b> 지원</li>
+      </ul>
+      <div class="field">
+        <label for="phone">휴대폰 번호 (PayApp 결제에 필요, 숫자만)</label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13">
+      </div>
+      <div class="cta-row" style="margin-bottom:0">
+        <button class="btn primary" id="payBtn" type="button" style="width:100%">₩1,000 결제하고 1,000회 충전</button>
+      </div>
+      <div class="msg" id="payMsg" role="status" aria-live="polite"></div>
+      <div class="key-box" id="keyBox">
+        <div>충전 완료 — 라이선스 키(1,000회)</div>
+        <code class="k" id="keyVal"></code>
+        <div class="small" style="margin-top:8px">앱의 충전 화면에 이 키를 붙여넣으면 1,000회가 지급됩니다.</div>
+      </div>
+      <p class="small" style="margin-top:12px">결제는 <b>yt-llm-subtitle 워커(yt-llm-subtitle-proxy.sovit79.workers.dev)</b>를 공유합니다. 결제 후 이 페이지로 돌아오면 자동으로 충전 결과를 확인합니다.</p>
+    </div>
+    <p class="note">환불·문의: sovit79@gmail.com · 결제는 PayApp(원화)으로 처리되며 카드 정보는 판매자 서버에 저장되지 않습니다.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="compare">
+    <h2 id="compare">경쟁 앱 비교 (2026-12-22 조회)</h2>
+    <p class="sub">상위 6개 앱의 공개 가격 모델을 그대로 정리했습니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>앱 (패키지)</th><th>규모 / 최신</th><th>가격 모델</th><th>광고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LoopPaper: Video Wallpaper<br><span class="small">app.looppaper</span></td><td>1.8K+ DL · 2026-12-09 (v1.54.0)</td><td>무료 + Plus 일회성 구매 (7일 트라이얼, 구독 아님)</td><td>없음</td></tr>
+          <tr><td>Video Live Wallpaper<br><span class="small">Smart App Craft · com.smartappcraft.video.wallpaper.maker</span></td><td>평점 10,626 · 2026-11-19</td><td>무료 + 인앱결제 (평생 구매 또는 구독)</td><td>AdMob·Unity, 구매 시 제거</td></tr>
+          <tr><td>Video Wallpaper Live<br><span class="small">TarrySoft · com.intechlabs.video.wallpaperlive.setvideoaswallpaper</span></td><td>1M+ DL · 28.4K 리뷰 · 2026-08-13</td><td>무료 + 인앱결제</td><td>있음</td></tr>
+          <tr><td>Video into Wallpaper<br><span class="small">brandingtechstudio · video.wallpaper.videotolive.maker</span></td><td>500K+ DL · 2026-10-20 (v8.0.4)</td><td>무료 + 인앱결제</td><td>있음</td></tr>
+          <tr><td>X Live Wallpaper<br><span class="small">com.x.live.wallpaper</span></td><td>1M+ DL · 2026-11-27 (v5.6)</td><td>무료 + 인앱결제</td><td>있음</td></tr>
+          <tr><td>Video Live Wallpapers<br><span class="small">ZipoApps · me.craftsapp.video.wallpaper</span></td><td>—</td><td>무료 + 인앱결제 (프리미엄 유료판)</td><td>있음 — 1순위 불만 “뒤로가기 누를 때마다 광고”</td></tr>
+          <tr class="ours"><td>VidWall<br><span class="small">com.sovit.vidwall · v1.4.0</span></td><td>GitHub APK (Play 정식 출시 전)</td><td>첫 3회 무료 + ₩1,000 = 1,000회 · 구독 없음</td><td>광고 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn-box"><b>먼저 알아두세요:</b> 지금은 Google Play 정식 출시 전(내부 테스트, 테스터 12명·14일 요건)이라 GitHub APK로 배포합니다. 인스타·쓰레드·X의 <b>공개 영상만</b> 지원하고, 비공개·유료 결제가 필요한 영상은 지원하지 않습니다.</div>
+  </section>
+
+  <section class="sec" aria-labelledby="steps">
+    <h2 id="steps">시작하는 순서</h2>
+    <ol class="steps">
+      <li><span><b>APK 다운로드</b> — 위 버튼으로 GitHub Release v1.4.0 APK를 받아 설치합니다.</span></li>
+      <li><span><b>공유로 저장</b> — 인스타 릴스·쓰레드·X에서 공유 → VidWall. 첫 3회는 무료입니다.</span></li>
+      <li><span><b>더 쓰려면 충전</b> — 휴대폰 번호로 ₩1,000 결제 → 라이선스 키로 1,000회 충전.</span></li>
+    </ol>
+    <div class="cta-row">
+      <a class="btn primary" id="downloadBottom" href="https://github.com/sovit79/vidwall/releases/tag/v1.4.0?utm_source=landing&amp;utm_medium=organic&amp;utm_campaign=vidwall&amp;utm_content=offer_v1" target="_blank" rel="noopener">GitHub에서 APK 다운로드</a>
+      <a class="btn ghost" href="#pay">₩1,000으로 1,000회 충전</a>
+    </div>
+  </section>
+
+  <footer>
+    <p style="margin:0 0 6px">VidWall · 인스타 릴스 공유로 홈 화면 라이브 배경 · v1.4.0</p>
+    <p style="margin:0">다운로드 <a href="https://github.com/sovit79/vidwall/releases/tag/v1.4.0?utm_source=landing&amp;utm_medium=organic&amp;utm_campaign=vidwall&amp;utm_content=offer_v1" target="_blank" rel="noopener">GitHub Release</a> · 문의 sovit79@gmail.com</p>
+    <p class="small" style="margin:8px 0 0">경쟁 앱 정보는 2026-12-22 공개 조회 기준입니다.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var API = "https://yt-llm-subtitle-proxy.sovit79.workers.dev";
+  var CHECKOUT_URL = "https://yt-llm-subtitle-proxy.sovit79.workers.dev/api/checkout";
+  var phone = document.getElementById("phone");
+  var btn = document.getElementById("payBtn");
+  var msg = document.getElementById("payMsg");
+  var keyBox = document.getElementById("keyBox");
+  var keyVal = document.getElementById("keyVal");
+  var pollTimer = null;
+
+  function setMsg(text, cls){ msg.textContent = text || ""; msg.className = "msg" + (cls ? " " + cls : ""); }
+  function showKey(k){ keyVal.textContent = k; keyBox.classList.add("show"); if(pollTimer){ clearInterval(pollTimer); pollTimer = null; } }
+
+  btn.addEventListener("click", function(){
+    var digits = String(phone.value || "").replace(/\D/g, "");
+    if(!/^010\d{8}$/.test(digits)){
+      setMsg("휴대폰 번호를 010 형식(11자리)으로 입력해 주세요.", "err");
+      phone.focus();
+      return;
+    }
+    btn.disabled = true;
+    setMsg("결제 요청을 보내는 중…");
+    fetch(CHECKOUT_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ plan: "v1000", provider: "payapp", phone: digits }),
+      credentials: "omit"
+    }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        var payurl = res.j && (res.j.payurl || (res.j.data && res.j.data.payurl));
+        if(payurl){ msg.textContent = "결제 페이지로 이동합니다…"; location.href = payurl; return; }
+        btn.disabled = false;
+        setMsg((res.j && (res.j.error || res.j.message)) || "결제 요청에 실패했습니다. 잠시 후 다시 시도해 주세요.", "err");
+      })
+      .catch(function(){
+        btn.disabled = false;
+        setMsg("네트워크 오류로 결제 요청에 실패했습니다. 잠시 후 다시 시도해 주세요.", "err");
+      });
+  });
+
+  var order = new URLSearchParams(location.search).get("order");
+  if(order){
+    document.getElementById("pay").scrollIntoView();
+    setMsg("결제 결과를 확인하는 중…");
+    function check(){
+      fetch(API + "/api/order?id=" + encodeURIComponent(order), { credentials: "omit" })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          var data = (d && d.data && !d.status) ? d.data : d;
+          if(!data) return;
+          if(data.status === "paid" && data.key){
+            setMsg("충전이 완료되었습니다. 아래 키를 확인하세요.", "ok");
+            showKey(data.key);
+          } else if(data.status === "canceled" || data.status === "failed" || data.status === "refunded"){
+            if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+            setMsg("결제가 완료되지 않았습니다(" + data.status + "). 다시 시도하거나 sovit79@gmail.com로 문의해 주세요.", "err");
+          } else {
+            setMsg("결제 확인 중… (완료되면 자동으로 키가 표시됩니다)");
+          }
+        })
+        .catch(function(){ /* keep polling */ });
+    }
+    check();
+    pollTimer = setInterval(check, 3000);
+  }
+})();
+</script>
 </body>
 </html>
