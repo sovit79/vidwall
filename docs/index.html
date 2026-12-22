@@ -154,13 +154,23 @@
       <div class="cta-row" style="margin-bottom:0">
         <button class="btn primary" id="payBtn" type="button" style="width:100%">₩1,000 결제하고 1,000회 충전</button>
       </div>
+      <p class="small" style="margin-top:8px">결제 후 받는 키는 앱 <b>v1.5.0</b>의 충전 화면에서 입력합니다. (v1.4.0에는 키 입력칸이 아직 없습니다 — 키는 v1.5.0에서 그대로 쓸 수 있습니다.)</p>
       <div class="msg" id="payMsg" role="status" aria-live="polite"></div>
       <div class="key-box" id="keyBox">
         <div>충전 완료 — 라이선스 키(1,000회)</div>
         <code class="k" id="keyVal"></code>
-        <div class="small" style="margin-top:8px">앱의 충전 화면에 이 키를 붙여넣으면 1,000회가 지급됩니다.</div>
+        <div class="small" style="margin-top:8px">앱 <b>v1.5.0</b>의 충전 화면에 이 키를 붙여넣으면 1,000회가 지급됩니다. v1.4.0에는 아직 키 입력칸이 없어, v1.5.0 업데이트 후 입력하면 됩니다(키는 그대로 유효합니다).</div>
       </div>
-      <p class="small" style="margin-top:12px">결제는 <b>yt-llm-subtitle 워커(yt-llm-subtitle-proxy.sovit79.workers.dev)</b>를 공유합니다. 결제 후 이 페이지로 돌아오면 자동으로 충전 결과를 확인합니다.</p>
+      <details class="bal" style="margin-top:12px">
+        <summary>이미 키가 있나요? 잔액 확인</summary>
+        <div class="field">
+          <label for="balKey">라이선스 키 (ytk_…)</label>
+          <input id="balKey" type="text" placeholder="ytk_..." autocomplete="off" spellcheck="false">
+        </div>
+        <button class="btn ghost" id="balBtn" type="button">잔액 확인</button>
+        <div class="msg" id="balMsg" role="status" aria-live="polite"></div>
+      </details>
+      <p class="small" style="margin-top:12px">결제는 <b>yt-llm-subtitle 워커(yt-llm-subtitle-proxy.sovit79.workers.dev)</b>를 공유합니다. 결제 후 돌아오는 워커 <b>/buy</b> 화면에서 라이선스 키가 표시되고, 이 페이지에서도 주문번호(<code>?order=</code>)로 다시 확인할 수 있습니다.</p>
     </div>
     <p class="note">환불·문의: sovit79@gmail.com · 결제는 PayApp(원화)으로 처리되며 카드 정보는 판매자 서버에 저장되지 않습니다.</p>
   </section>
@@ -192,7 +202,7 @@
     <ol class="steps">
       <li><span><b>APK 다운로드</b> — 위 버튼으로 GitHub Release v1.4.0 APK를 받아 설치합니다.</span></li>
       <li><span><b>공유로 저장</b> — 인스타 릴스·쓰레드·X에서 공유 → VidWall. 첫 3회는 무료입니다.</span></li>
-      <li><span><b>더 쓰려면 충전</b> — 휴대폰 번호로 ₩1,000 결제 → 라이선스 키로 1,000회 충전.</span></li>
+      <li><span><b>더 쓰려면 충전</b> — 휴대폰 번호로 ₩1,000 결제 → 받은 라이선스 키를 앱 v1.5.0 충전 화면에 입력 → 1,000회 충전.</span></li>
     </ol>
     <div class="cta-row">
       <a class="btn primary" id="downloadBottom" href="https://github.com/sovit79/vidwall/releases/tag/v1.4.0?utm_source=landing&amp;utm_medium=organic&amp;utm_campaign=vidwall&amp;utm_content=hook_b_v1" target="_blank" rel="noopener">GitHub에서 APK 다운로드</a>
@@ -217,6 +227,7 @@
   var keyBox = document.getElementById("keyBox");
   var keyVal = document.getElementById("keyVal");
   var pollTimer = null;
+  var LS_KEY = "vidwall_order";
 
   function setMsg(text, cls){ msg.textContent = text || ""; msg.className = "msg" + (cls ? " " + cls : ""); }
   function showKey(k){ keyVal.textContent = k; keyBox.classList.add("show"); if(pollTimer){ clearInterval(pollTimer); pollTimer = null; } }
@@ -238,7 +249,11 @@
     }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
       .then(function(res){
         var payurl = res.j && (res.j.payurl || (res.j.data && res.j.data.payurl));
-        if(payurl){ msg.textContent = "결제 페이지로 이동합니다…"; location.href = payurl; return; }
+        if(payurl){
+          var oid = res.j && (res.j.orderId || (res.j.data && res.j.data.orderId));
+          if(oid){ try{ localStorage.setItem(LS_KEY, JSON.stringify({ id: oid, t: Date.now() })); }catch(e){} }
+          msg.textContent = "결제 페이지로 이동합니다…"; location.href = payurl; return;
+        }
         btn.disabled = false;
         setMsg((res.j && (res.j.error || res.j.message)) || "결제 요청에 실패했습니다. 잠시 후 다시 시도해 주세요.", "err");
       })
@@ -249,6 +264,12 @@
   });
 
   var order = new URLSearchParams(location.search).get("order");
+  if(!order){
+    try{
+      var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+      if(saved && saved.id && (Date.now() - (saved.t || 0)) < 86400000){ order = saved.id; }
+    }catch(e){}
+  }
   if(order){
     document.getElementById("pay").scrollIntoView();
     setMsg("결제 결과를 확인하는 중…");
@@ -272,6 +293,28 @@
     }
     check();
     pollTimer = setInterval(check, 3000);
+  }
+
+  var balBtn = document.getElementById("balBtn");
+  if(balBtn){
+    balBtn.addEventListener("click", function(){
+      var k = String((document.getElementById("balKey") || {}).value || "").trim();
+      var bm = document.getElementById("balMsg");
+      if(!k){ bm.textContent = "라이선스 키를 입력해 주세요."; bm.className = "msg err"; return; }
+      bm.textContent = "확인 중…"; bm.className = "msg";
+      fetch(API + "/api/me", { headers: { Authorization: "Bearer " + k }, credentials: "omit" })
+        .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+        .then(function(res){
+          if(res.ok && res.j && typeof res.j.credits !== "undefined"){
+            bm.textContent = "남은 크레딧: " + res.j.credits + "회";
+            bm.className = "msg ok";
+          } else {
+            bm.textContent = (res.j && res.j.error && res.j.error.message) || "키를 확인하지 못했습니다.";
+            bm.className = "msg err";
+          }
+        })
+        .catch(function(){ bm.textContent = "네트워크 오류로 확인하지 못했습니다."; bm.className = "msg err"; });
+    });
   }
 })();
 </script>
