@@ -5,7 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VidWall — 인스타 릴스, 공유 한 번으로 홈 화면 라이브 배경</title>
 <meta name="description" content="인스타 릴스·쓰레드·X 공개 영상을 홈 화면 라이브 배경으로. 첫 3회 무료, 추가 ₩1,000에 1,000회. 광고 없음·구독 없음.">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sovit79.github.io/vidwall/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VidWall — 인스타 릴스, 공유 한 번으로 홈 화면 라이브 배경">
+<meta property="og:description" content="인스타 릴스·쓰레드·X 공개 영상을 홈 화면 라이브 배경으로. 첫 3회 무료, 추가 ₩1,000에 1,000회. 광고 없음·구독 없음.">
+<meta property="og:url" content="https://sovit79.github.io/vidwall/">
+<meta property="og:image" content="https://sovit79.github.io/vidwall/images/banner.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="914">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VidWall — 인스타 릴스, 공유 한 번으로 홈 화면 라이브 배경">
+<meta name="twitter:description" content="인스타 릴스·쓰레드·X 공개 영상을 홈 화면 라이브 배경으로. 첫 3회 무료, 추가 ₩1,000에 1,000회.">
+<meta name="twitter:image" content="https://sovit79.github.io/vidwall/images/banner.png">
 <style>
   :root{
     --bg:#08090f; --panel:#101321; --panel2:#151a2c; --line:#252b43;
@@ -221,7 +233,7 @@
     fetch(CHECKOUT_URL, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ plan: "v1000", provider: "payapp", phone: digits }),
+      body: JSON.stringify({ plan: "k1000", provider: "payapp", phone: digits }),
       credentials: "omit"
     }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
       .then(function(res){
