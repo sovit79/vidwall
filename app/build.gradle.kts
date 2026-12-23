@@ -14,8 +14,8 @@ android {
         applicationId = "com.sovit.vidwall"
         minSdk = 29
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.4.0"
+        versionCode = 12
+        versionName = "1.5.0"
     }
 
     // 로컬 keystore.properties(커밋 금지)에서 릴리즈 서명 정보 로드

@@ -9,6 +9,11 @@
     <string name="credits_count">%1$d left</string>
     <string name="buy_button">%1$s · +1,000 changes</string>
     <string name="default_price">₩1,000</string>
+    <string name="redeem_hint">License key (ytk_…)</string>
+    <string name="redeem_button">Redeem key</string>
+    <string name="status_redeemed">%1$d change credits added.</string>
+    <string name="status_redeem_used">This key was already redeemed.</string>
+    <string name="status_redeem_failed">Could not redeem the key.</string>
     <string name="test_charge_btn">Test top-up +1000 (debug)</string>
     <string name="status_granted">%1$d change credits added.</string>
     <string name="status_no_credits">No changes left. Get 1,000 changes for ₩1,000.</string>

@@ -121,6 +121,7 @@ private fun VidWallScreen() {
     val activity = ctx as? Activity
     var credits by remember { mutableStateOf(Credits.balance(ctx)) }
     var linkInput by remember { mutableStateOf("") }
+    var keyInput by remember { mutableStateOf("") }
 
     DisposableEffect(Unit) {
         Billing.onCreditsGranted = { amount ->
@@ -312,6 +313,49 @@ private fun VidWallScreen() {
                         ),
                         fontWeight = FontWeight.Bold, fontSize = 14.sp
                     )
+                }
+                if (BuildConfig.DIRECT_PAY) {
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = keyInput,
+                        onValueChange = { keyInput = it },
+                        placeholder = { Text(stringResource(R.string.redeem_hint), fontSize = 13.sp, color = TextSub) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        textStyle = TextStyle(color = TextMain, fontSize = 13.sp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = Cyan,
+                            unfocusedBorderColor = Color(0xFF2A3A55),
+                            cursorColor = Cyan,
+                        )
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    OutlinedButton(
+                        onClick = {
+                            val k = keyInput.trim()
+                            scope.launch {
+                                busy = true
+                                val res = runCatching { withContext(Dispatchers.IO) { Billing.redeemKey(k) } }
+                                if (res.isSuccess) {
+                                    if (Billing.isClaimed(ctx, k)) {
+                                        status = ctx.getString(R.string.status_redeem_used)
+                                    } else {
+                                        Billing.markClaimed(ctx, k)
+                                        Credits.add(ctx, Billing.CREDITS_PER_PURCHASE)
+                                        credits = Credits.balance(ctx)
+                                        keyInput = ""
+                                        status = ctx.getString(R.string.status_redeemed, Billing.CREDITS_PER_PURCHASE)
+                                    }
+                                } else {
+                                    status = ctx.getString(R.string.status_redeem_failed)
+                                }
+                                busy = false
+                            }
+                        },
+                        enabled = keyInput.isNotBlank() && !busy,
+                        modifier = Modifier.fillMaxWidth().height(44.dp),
+                        shape = RoundedCornerShape(12.dp)
+                    ) { Text(stringResource(R.string.redeem_button), fontSize = 13.sp) }
                 }
                 if (BuildConfig.DEBUG) {
                     TextButton(

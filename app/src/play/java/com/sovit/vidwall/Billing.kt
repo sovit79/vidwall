@@ -151,4 +151,9 @@ object Billing {
         productDetails = null
         priceText = null
     }
+
+    // 랜딩 결제 키(ytk_) 입력은 GitHub direct 빌드 전용 — Play 빌드에서는 UI가 숨겨지고 여기 도달하면 실패한다.
+    internal fun redeemKey(raw: String): Int = throw IllegalStateException("play_build")
+    internal fun isClaimed(ctx: Context, key: String): Boolean = false
+    internal fun markClaimed(ctx: Context, key: String) {}
 }
