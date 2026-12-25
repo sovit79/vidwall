@@ -3,7 +3,7 @@
     <string name="share_label">VidWall — 동영상 배경으로 저장</string>
     <string name="wallpaper_label">VidWall 동영상 배경</string>
     <string name="wallpaper_desc">저장한 동영상을 홈 화면 라이브 배경으로 재생합니다</string>
-    <string name="subtitle">인스타그램·쓰레드·X에서 동영상 공유 → VidWall → 홈/잠금 화면 배경</string>
+    <string name="subtitle">인스타그램·쓰레드·X·틱톡·유튜브에서 동영상 공유 → VidWall → 홈/잠금 화면 배경</string>
 
     <string name="credits_left">남은 변경 횟수</string>
     <string name="credits_count">%1$d회</string>
@@ -41,7 +41,7 @@
     <string name="note">①은 안드로이드 라이브 월페이퍼 미리보기가 열립니다. “월페이퍼 설정”을 누르면 적용됩니다.\n②는 동영상 첫 장면을 잠금 화면 배경으로 저장합니다.\n기본 제공 영상은 무료로 적용됩니다. 직접 추가한 영상은 1회 적용에 변경 횟수 1회가 차감됩니다. (처음 3회 무료)</string>
 
     <string name="link_title">링크로 저장</string>
-    <string name="link_hint">인스타그램·쓰레드·X 링크 붙여넣기</string>
+    <string name="link_hint">인스타그램·쓰레드·X·틱톡·유튜브 링크 붙여넣기</string>
     <string name="link_paste">붙여넣기</string>
     <string name="link_clear">지우기</string>
     <string name="link_download">동영상 받기</string>
