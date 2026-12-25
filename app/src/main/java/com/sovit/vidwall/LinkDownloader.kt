@@ -15,7 +15,7 @@ object LinkDownloader {
     private const val UA =
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
 
-    enum class Provider { INSTAGRAM, X, THREADS }
+    enum class Provider { INSTAGRAM, X, THREADS, TIKTOK, YOUTUBE }
 
     sealed class Result {
         data class Saved(val file: File) : Result()
@@ -37,6 +37,8 @@ object LinkDownloader {
             matches("instagram.com") || matches("instagr.am") -> Provider.INSTAGRAM
             matches("x.com") || matches("twitter.com") -> Provider.X
             matches("threads.net") || matches("threads.com") -> Provider.THREADS
+            matches("tiktok.com") || matches("vm.tiktok.com") || matches("vt.tiktok.com") -> Provider.TIKTOK
+            matches("youtube.com") || matches("youtu.be") || matches("youtube-nocookie.com") -> Provider.YOUTUBE
             else -> null
         }
     }
@@ -49,6 +51,8 @@ object LinkDownloader {
                 Provider.INSTAGRAM -> instagramVideoUrl(link)
                 Provider.X -> xVideoUrl(link)
                 Provider.THREADS -> threadsVideoUrl(link)
+                Provider.TIKTOK -> tiktokVideoUrl(link)
+                Provider.YOUTUBE -> youtubeVideoUrl(link)
             }
         } catch (t: Throwable) {
             Result.Failed(ctx.getString(R.string.ld_fetch_failed, t.message ?: t.javaClass.simpleName)).let { return it }
@@ -151,6 +155,63 @@ object LinkDownloader {
             ?: return null
         val u = unescapeJson(url)
         return if (u.startsWith("http")) u else null
+    }
+
+    // ---------- TikTok ----------
+
+    private fun tiktokVideoUrl(link: String): String? {
+        // Short links (vm/vt.tiktok.com) redirect to the full URL; follow it.
+        val resolved = try {
+            val conn = (URL(link).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 15000
+                readTimeout = 20000
+                instanceFollowRedirects = false
+                setRequestProperty("User-Agent", UA)
+            }
+            val loc = conn.getHeaderField("Location")
+            conn.disconnect()
+            loc ?: link
+        } catch (_: Throwable) { link }
+        val html = httpGetText(
+            resolved,
+            mapOf(
+                "User-Agent" to UA,
+                "Accept" to "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language" to "en-us,en;q=0.5",
+            ),
+            mutableMapOf()
+        )
+        // __UNIVERSAL_DATA_FOR_REHYDRATION__ JSON contains playAddr / downloadAddr
+        val m = Regex("\"playAddr\":\"([^\"]+)\"|\"downloadAddr\":\"([^\"]+)\"")
+            .find(html)
+        if (m != null) {
+            val u = unescapeJson(m.groupValues[1].ifBlank { m.groupValues[2] })
+            if (u.startsWith("http")) return u
+        }
+        return null
+    }
+
+    // ---------- YouTube (Shorts / watch) ----------
+
+    private fun youtubeVideoUrl(link: String): String? {
+        val id = Regex("(?:youtu\\.be/|youtube\\.com/(?:watch\\?v=|shorts/|embed/))([A-Za-z0-9_-]{11})")
+            .find(link)?.groupValues?.get(1) ?: return null
+        // Try the public oEmbed + player response for a direct googlevideo URL.
+        val html = httpGetText(
+            "https://www.youtube.com/watch?v=$id",
+            mapOf(
+                "User-Agent" to UA,
+                "Accept-Language" to "en-us,en;q=0.5",
+            ),
+            mutableMapOf()
+        )
+        val m = Regex("\"url\":\"(https://[^\"]+?googlevideo\\.com[^\"]+?)\"")
+            .find(html)
+        if (m != null) {
+            val u = unescapeJson(m.groupValues[1])
+            if (u.startsWith("http")) return u
+        }
+        return null
     }
 
     // ---------- HTTP helpers ----------

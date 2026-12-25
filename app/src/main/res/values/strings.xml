@@ -55,7 +55,7 @@
     <string name="status_link_empty">Enter a link first.</string>
 
     <string name="ld_no_link">No link found in the shared text.</string>
-    <string name="ld_unsupported">Unsupported link. Only Instagram, X, and Threads links are supported.</string>
+    <string name="ld_unsupported">Unsupported link. Instagram, X, Threads, TikTok and YouTube links are supported.</string>
     <string name="ld_fetch_failed">Could not read the link: %1$s</string>
     <string name="ld_no_video">No video found at the link. (Private post or post without video.)</string>
     <string name="ld_empty_file">The video file is empty.</string>

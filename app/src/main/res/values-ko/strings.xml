@@ -50,7 +50,7 @@
     <string name="status_link_empty">링크를 먼저 입력하세요.</string>
 
     <string name="ld_no_link">공유된 글에서 링크를 찾지 못했습니다.</string>
-    <string name="ld_unsupported">지원하지 않는 링크입니다. (인스타그램·X·스레드 링크만 지원)</string>
+    <string name="ld_unsupported">지원하지 않는 링크입니다. (인스타그램·X·스레드·틱톡·유튜브 링크 지원)</string>
     <string name="ld_fetch_failed">링크 정보를 가져오지 못했습니다: %1$s</string>
     <string name="ld_no_video">링크에서 동영상을 찾지 못했습니다. (비공개 게시물이거나 동영상이 없는 게시물)</string>
     <string name="ld_empty_file">동영상 파일이 비어 있습니다.</string>
