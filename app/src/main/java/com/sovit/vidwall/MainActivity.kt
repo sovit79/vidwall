@@ -86,6 +86,7 @@ private val TextSub = Color(0xFF9FB3CC)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        RatingState.onLaunch(applicationContext)
         VideoRepo.ensureDefaultVideo(applicationContext)
         setContent {
             MaterialTheme(
@@ -122,6 +123,21 @@ private fun VidWallScreen() {
     var credits by remember { mutableStateOf(Credits.balance(ctx)) }
     var linkInput by remember { mutableStateOf("") }
     var keyInput by remember { mutableStateOf("") }
+    // 별점 흐름: 자동 팝업(적용 3회+) 또는 수동 버튼으로 연다. 다이얼로그는 기기 판정 없음.
+    var rateDialog by remember { mutableStateOf(RatingState.shouldPrompt(ctx)) }
+    var feedbackStars by remember { mutableStateOf<Int?>(null) }
+
+    fun onRateStars(stars: Int) {
+        RatingState.markRated(ctx, stars)
+        RatingState.markAsked(ctx)
+        rateDialog = false
+        if (stars >= 4) {
+            activity?.let { requestPlayReview(it) }
+            status = ctx.getString(R.string.rate_thanks, "★".repeat(stars))
+        } else {
+            feedbackStars = stars
+        }
+    }
 
     DisposableEffect(Unit) {
         Billing.onCreditsGranted = { amount ->
@@ -160,6 +176,11 @@ private fun VidWallScreen() {
             credits = Credits.balance(ctx)
         }
         apply()
+    }
+
+    fun noteApplied() {
+        RatingState.onApply(ctx)
+        if (!rateDialog && RatingState.shouldPrompt(ctx)) rateDialog = true
     }
 
     fun downloadFromLink(raw: String) {
@@ -228,7 +249,12 @@ private fun VidWallScreen() {
                 { ctx.getString(R.string.status_set_done, label) },
                 { ctx.getString(R.string.status_set_failed, it.message ?: it.javaClass.simpleName) }
             )
-            busy = false
+            if (res.isSuccess) {
+                busy = false
+                noteApplied()
+            } else {
+                busy = false
+            }
         }
     }
 
@@ -551,6 +577,13 @@ private fun VidWallScreen() {
                 Text(stringResource(R.string.export_gallery), fontSize = 14.sp)
             }
 
+            Spacer(Modifier.height(6.dp))
+            TextButton(
+                onClick = { rateDialog = true },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.rate_entry), fontSize = 14.sp, color = Cyan)
+            }
             if (status != null) {
                 Spacer(Modifier.height(6.dp))
                 Text(status!!, fontSize = 13.sp, color = Cyan)
@@ -563,6 +596,28 @@ private fun VidWallScreen() {
             Spacer(Modifier.height(16.dp))
         }
         }
+    }
+
+    if (rateDialog) {
+        RatingStarsDialog(
+            onDismiss = {
+                RatingState.markAsked(ctx)
+                rateDialog = false
+            },
+            onSubmit = { onRateStars(it) },
+        )
+    }
+    feedbackStars?.let { stars ->
+        RatingFeedbackDialog(
+            stars = stars,
+            onDismiss = { feedbackStars = null },
+            onSend = { text ->
+                RatingState.saveFeedback(ctx, stars, text)
+                sendFeedbackMail(ctx, stars, text)
+                feedbackStars = null
+                status = ctx.getString(R.string.feedback_saved)
+            },
+        )
     }
 }
 

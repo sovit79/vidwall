@@ -14,8 +14,8 @@ android {
         applicationId = "com.sovit.vidwall"
         minSdk = 29
         targetSdk = 36
-        versionCode = 12
-        versionName = "1.5.0"
+        versionCode = 13
+        versionName = "1.5.1"
     }
 
     // 로컬 keystore.properties(커밋 금지)에서 릴리즈 서명 정보 로드
@@ -84,6 +84,8 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     add("playImplementation", "com.android.billingclient:billing-ktx:8.3.0")
+    // Play In-App Review (별점 흐름, 2.0.2 = 택시 in_app_review 핀 버전과 동일)
+    implementation("com.google.android.play:review-ktx:2.0.2")
 
     testImplementation("junit:junit:4.13.2")
 }

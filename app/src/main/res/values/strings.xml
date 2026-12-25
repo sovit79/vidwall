@@ -82,4 +82,16 @@
     <string name="pay_refunded">This payment was refunded.</string>
     <string name="pay_reopen">Open the payment page again</string>
     <string name="pay_close">Close</string>
+
+    <string name="rate_entry">★ Rate VidWall</string>
+    <string name="rate_title">How is VidWall working for you?</string>
+    <string name="rate_submit">Send rating</string>
+    <string name="rate_later">Later</string>
+    <string name="rate_thanks">Thanks for the ★: %1$s</string>
+    <string name="feedback_title">Tell us what to fix</string>
+    <string name="feedback_intro">You rated VidWall %1$d★. What should we improve? Your note opens in your mail app — nothing is sent until you tap Send there.</string>
+    <string name="feedback_hint">e.g. The link download is slow / the frame is blurry…</string>
+    <string name="feedback_send">Write in mail app</string>
+    <string name="feedback_cancel">Cancel</string>
+    <string name="feedback_saved">Feedback saved in the app. Thanks!</string>
 </resources>
